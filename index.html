@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐸 JABA — подготовка к экзамену по Java</title>
+<style>
+:root{
+  --swamp-900:#0c1f14;
+  --swamp-800:#11301d;
+  --swamp-700:#16432a;
+  --moss:#3ea65b;
+  --moss-bright:#5fd97f;
+  --lime:#9cf06b;
+  --lily:#ffd65c;
+  --coral:#ff7a6b;
+  --ink:#eafff0;
+  --ink-dim:#bfe6cc;
+  --glass-bg:rgba(18,48,31,0.55);
+  --glass-bord:rgba(150,255,190,0.30);
+  --glass-hi:rgba(255,255,255,0.18);
+  --ok:#63e08a;
+  --bad:#ff6f6f;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"SF Mono", "JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  min-height:100vh;
+  background:var(--swamp-900);
+  overflow-x:hidden;
+  position:relative;
+}
+/* ---------- Blurred frog background ---------- */
+.bg-layer{
+  position:fixed;inset:-40px;z-index:-3;
+  background:url('883781.jpg') center/cover no-repeat;
+  filter:blur(7px) saturate(1.1) brightness(0.62);
+  transform:scale(1.08);
+}
+.bg-tint{
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(95,217,127,0.22), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, rgba(255,214,92,0.14), transparent 55%),
+    linear-gradient(180deg, rgba(8,22,14,0.55), rgba(8,22,14,0.78));
+}
+/* floating decorative gifs */
+.float-gif{
+  position:fixed;z-index:-1;pointer-events:none;
+  width:120px;border-radius:18px;opacity:0.85;
+  filter:drop-shadow(0 10px 24px rgba(0,0,0,0.45));
+  animation:bob 6s ease-in-out infinite;
+}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-16px) rotate(2deg);}}
+.fg1{bottom:24px;left:18px;width:130px;animation-delay:.0s;}
+.fg2{top:120px;right:20px;width:110px;animation-delay:1.2s;}
+.fg3{bottom:40px;right:30px;width:120px;animation-delay:.6s;}
+.fg4{top:300px;left:10px;width:96px;animation-delay:2.0s;opacity:.7;}
+@media(max-width:900px){.float-gif{display:none;}}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:26px 18px 80px;}
+header.top{
+  text-align:center;margin-bottom:18px;
+}
+.logo{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:14px 26px;border-radius:26px;
+  background:var(--glass-bg);
+  border:1px solid var(--glass-bord);
+  box-shadow:inset 0 1px 0 var(--glass-hi), 0 14px 40px rgba(0,0,0,0.4);
+  backdrop-filter:blur(18px) saturate(1.4);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);
+}
+.logo .emoji{font-size:42px;animation:hop 2.4s ease-in-out infinite;}
+@keyframes hop{0%,100%{transform:translateY(0);}30%{transform:translateY(-8px) rotate(-6deg);}60%{transform:translateY(0);}}
+.logo h1{margin:0;font-size:30px;letter-spacing:.5px;
+  background:linear-gradient(90deg,var(--lime),var(--moss-bright),var(--lily));
+  -webkit-background-clip:text;background-clip:text;color:transparent;}
+.logo p{margin:2px 0 0;font-size:13px;color:var(--ink-dim);}
+
+/* ---------- Tabs ---------- */
+.tabs{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  margin:18px 0 24px;position:sticky;top:10px;z-index:20;
+}
+.tab-btn{
+  cursor:pointer;border:1px solid var(--glass-bord);
+  background:var(--glass-bg);
+  backdrop-filter:blur(16px) saturate(1.3);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);
+  color:var(--ink);font-size:15px;font-weight:600;
+  padding:11px 20px;border-radius:16px;
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 8px 22px rgba(0,0,0,0.3);
+  transition:transform .15s, background .2s, color .2s;
+}
+.tab-btn:hover{transform:translateY(-2px);}
+.tab-btn.active{
+  background:linear-gradient(135deg,rgba(95,217,127,0.9),rgba(60,166,91,0.85));
+  color:#06210f;border-color:rgba(255,255,255,0.5);
+}
+.tab-btn .ic{margin-right:7px;}
+
+.panel{display:none;animation:fade .4s ease;}
+.panel.active{display:block;}
+@keyframes fade{from{opacity:0;}to{opacity:1;}}
+
+/* glass card */
+.glass{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-bord);
+  border-radius:22px;
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 50px rgba(0,0,0,0.4);
+  backdrop-filter:blur(20px) saturate(1.4);
+  -webkit-backdrop-filter:blur(20px) saturate(1.4);
+  padding:22px 24px;margin-bottom:18px;position:relative;overflow:hidden;
+}
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(160deg,rgba(255,255,255,0.05),transparent 40%);
+  pointer-events:none;
+}
+h2.sec{font-size:22px;margin:4px 0 14px;display:flex;align-items:center;gap:10px;}
+h3{color:var(--moss-bright);margin:18px 0 8px;font-size:18px;}
+p{line-height:1.6;color:var(--ink);}
+ul{line-height:1.7;}
+code,.kbd{font-family:var(--mono);background:rgba(0,0,0,0.32);padding:1px 6px;border-radius:6px;color:var(--lime);font-size:.92em;}
+pre{
+  font-family:var(--mono);background:rgba(4,16,10,0.7);
+  border:1px solid rgba(120,220,160,0.18);border-radius:12px;
+  padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.5;color:#d7f7e3;margin:8px 0;
+}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;
+  background:rgba(95,217,127,0.18);border:1px solid rgba(95,217,127,0.4);color:var(--moss-bright);margin-left:6px;}
+
+/* ---------- Theory ---------- */
+.theory-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;}
+.mode-switch{display:inline-flex;background:rgba(0,0,0,0.3);border-radius:14px;padding:4px;border:1px solid var(--glass-bord);}
+.mode-switch button{border:0;background:transparent;color:var(--ink-dim);font-weight:600;padding:8px 16px;border-radius:11px;cursor:pointer;font-size:14px;}
+.mode-switch button.on{background:linear-gradient(135deg,var(--moss-bright),var(--moss));color:#06210f;}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:rgba(0,0,0,0.25);
+  padding:6px 12px;border-radius:20px;border:1px solid var(--glass-bord);transition:.15s;}
+.toc a:hover{background:rgba(95,217,127,0.25);transform:translateY(-1px);}
+.t-sec{scroll-margin-top:80px;border-top:1px solid rgba(150,255,190,0.12);padding-top:14px;margin-top:6px;}
+.t-sec:first-of-type{border-top:0;}
+.cheat{background:rgba(95,217,127,0.10);border-left:3px solid var(--moss-bright);border-radius:8px;padding:8px 14px;margin:6px 0;}
+.cheat ul{margin:6px 0;}
+body.mode-cheat .full-only{display:none;}
+body.mode-cheat .t-sec{padding-top:10px;}
+.note{background:rgba(255,214,92,0.12);border-left:3px solid var(--lily);padding:8px 14px;border-radius:8px;margin:8px 0;font-size:14px;}
+.warn{background:rgba(255,122,107,0.12);border-left:3px solid var(--coral);padding:8px 14px;border-radius:8px;margin:8px 0;font-size:14px;}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;}
+.tbl th,.tbl td{border:1px solid rgba(150,255,190,0.2);padding:6px 10px;text-align:left;}
+.tbl th{background:rgba(95,217,127,0.16);}
+
+/* ---------- Tests ---------- */
+.setup-row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;}
+.field label{display:block;font-size:13px;color:var(--ink-dim);margin-bottom:6px;font-weight:600;}
+.count-pills{display:flex;gap:8px;flex-wrap:wrap;}
+.count-pills button{border:1px solid var(--glass-bord);background:rgba(0,0,0,0.25);color:var(--ink);
+  padding:9px 16px;border-radius:12px;cursor:pointer;font-weight:700;font-size:15px;transition:.15s;}
+.count-pills button.on{background:linear-gradient(135deg,var(--moss-bright),var(--moss));color:#06210f;}
+input[type=number]{width:90px;padding:9px 12px;border-radius:12px;border:1px solid var(--glass-bord);
+  background:rgba(0,0,0,0.3);color:var(--ink);font-size:15px;font-family:var(--font);}
+.btn{cursor:pointer;border:0;border-radius:14px;font-weight:700;font-size:15px;padding:12px 24px;
+  background:linear-gradient(135deg,var(--lime),var(--moss-bright));color:#06210f;
+  box-shadow:0 10px 24px rgba(60,166,91,0.4);transition:transform .15s,filter .2s;}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05);}
+.btn.ghost{background:rgba(0,0,0,0.25);color:var(--ink);border:1px solid var(--glass-bord);box-shadow:none;}
+.btn.small{padding:8px 16px;font-size:13px;}
+.q-card{margin-bottom:16px;}
+.q-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;}
+.q-num{font-size:13px;color:var(--moss-bright);font-weight:700;}
+.q-topic{font-size:11px;color:var(--ink-dim);background:rgba(0,0,0,0.25);padding:2px 9px;border-radius:20px;}
+.q-text{font-size:16px;margin:8px 0 6px;font-weight:600;line-height:1.5;}
+.q-multi-hint{font-size:12px;color:var(--lily);margin-bottom:6px;}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;margin:7px 0;border-radius:13px;
+  background:rgba(0,0,0,0.22);border:1px solid rgba(150,255,190,0.14);cursor:pointer;transition:.15s;}
+.opt:hover{background:rgba(95,217,127,0.14);border-color:var(--glass-bord);}
+.opt input{margin-top:3px;accent-color:var(--moss-bright);width:17px;height:17px;flex:0 0 auto;}
+.opt .lbl{flex:1;line-height:1.45;}
+.opt.correct{background:rgba(99,224,138,0.18);border-color:var(--ok);}
+.opt.wrong{background:rgba(255,111,111,0.16);border-color:var(--bad);}
+.opt.disabled{cursor:default;}
+.explain{margin-top:8px;font-size:14px;background:rgba(255,214,92,0.10);border-left:3px solid var(--lily);
+  padding:9px 14px;border-radius:8px;line-height:1.55;}
+.explain.good{background:rgba(99,224,138,0.12);border-color:var(--ok);}
+.result-banner{text-align:center;padding:26px;}
+.result-banner .score{font-size:54px;font-weight:800;
+  background:linear-gradient(90deg,var(--lime),var(--lily));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.result-gif{width:160px;border-radius:20px;margin:10px auto;display:block;}
+.progress-mini{height:8px;border-radius:6px;background:rgba(0,0,0,0.3);overflow:hidden;margin:14px 0;}
+.progress-mini > i{display:block;height:100%;background:linear-gradient(90deg,var(--moss),var(--lime));border-radius:6px;transition:width .5s;}
+
+/* ---------- History ---------- */
+.hist-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;
+  border-radius:16px;background:rgba(0,0,0,0.22);border:1px solid var(--glass-bord);margin-bottom:10px;cursor:pointer;transition:.15s;}
+.hist-item:hover{background:rgba(95,217,127,0.12);transform:translateX(3px);}
+.hist-score{font-size:24px;font-weight:800;}
+.badge{font-size:12px;padding:3px 10px;border-radius:20px;font-weight:700;}
+.badge.g{background:rgba(99,224,138,0.2);color:var(--ok);}
+.badge.y{background:rgba(255,214,92,0.2);color:var(--lily);}
+.badge.r{background:rgba(255,111,111,0.2);color:var(--bad);}
+.empty{text-align:center;color:var(--ink-dim);padding:30px;}
+.empty img{width:140px;border-radius:18px;opacity:.85;margin-bottom:10px;}
+
+/* ---------- Achievements ---------- */
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+.ach{padding:18px;border-radius:18px;background:rgba(0,0,0,0.22);border:1px solid var(--glass-bord);
+  text-align:center;transition:.2s;position:relative;overflow:hidden;}
+.ach.unlocked{background:linear-gradient(160deg,rgba(95,217,127,0.22),rgba(255,214,92,0.10));border-color:var(--moss-bright);}
+.ach .ico{font-size:40px;filter:grayscale(1) opacity(.4);transition:.3s;}
+.ach.unlocked .ico{filter:none;animation:pop .5s ease;}
+@keyframes pop{0%{transform:scale(.4);}70%{transform:scale(1.2);}100%{transform:scale(1);}}
+.ach h4{margin:8px 0 4px;font-size:15px;}
+.ach p{font-size:12.5px;color:var(--ink-dim);margin:0;line-height:1.4;}
+.ach .lock{position:absolute;top:10px;right:12px;font-size:14px;opacity:.5;}
+.level-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.level-emoji{font-size:46px;}
+.level-track{flex:1;min-width:180px;}
+.xp-bar{height:14px;border-radius:8px;background:rgba(0,0,0,0.35);overflow:hidden;}
+.xp-bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--moss),var(--lime),var(--lily));transition:width .6s;}
+
+/* toast */
+#toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:10px;align-items:center;}
+.toast{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:16px;
+  background:linear-gradient(135deg,rgba(95,217,127,0.95),rgba(60,166,91,0.92));color:#06210f;font-weight:700;
+  box-shadow:0 14px 36px rgba(0,0,0,0.45);animation:slideup .4s ease;}
+.toast .e{font-size:26px;}
+@keyframes slideup{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+.muted{color:var(--ink-dim);font-size:13px;}
+.flex-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+</style>
+</head>
+<body class="mode-full">
+
+<div class="bg-layer"></div>
+<div class="bg-tint"></div>
+<img class="float-gif fg1" src="Happy%20Dance%20GIF%20by%20LINE%20FRIENDS.gif" alt="">
+<img class="float-gif fg2" src="Yoga%20Energy%20GIF%20by%20LINE%20FRIENDS.gif" alt="">
+<img class="float-gif fg3" src="Fun%20Swimming%20GIF%20by%20LINE%20FRIENDS.gif" alt="">
+<img class="float-gif fg4" src="Happy%20Spring%20GIF%20by%20LINE%20FRIENDS.gif" alt="">
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo">
+      <span class="emoji">🐸</span>
+      <div>
+        <h1>JABA Academy</h1>
+        <p>Java = жаба · подготовка к экзамену (3-й и 4-й модули) · ВШЭ БИ</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="theory"><span class="ic">📖</span>Теория</button>
+    <button class="tab-btn" data-tab="tests"><span class="ic">📝</span>Тесты</button>
+    <button class="tab-btn" data-tab="history"><span class="ic">🕓</span>История</button>
+    <button class="tab-btn" data-tab="ach"><span class="ic">🏆</span>Достижения</button>
+  </nav>
+
+  <!-- ============ THEORY ============ -->
+  <section id="tab-theory" class="panel active">
+    <div class="glass">
+      <div class="theory-bar">
+        <h2 class="sec" style="margin:0;">📖 Теория Java</h2>
+        <div class="mode-switch" id="modeSwitch">
+          <button class="on" data-mode="full">📚 Полная версия</button>
+          <button data-mode="cheat">⚡ Шпаргалка</button>
+        </div>
+      </div>
+      <p class="muted" style="margin:10px 0 0;">В режиме «Шпаргалка» остаются только ключевые факты — удобно повторять перед самым экзаменом. Жми по разделам ниже:</p>
+      <div class="toc" id="toc"></div>
+    </div>
+
+    <div class="glass" id="theoryBody">
+      <!-- 1 -->
+      <div class="t-sec" id="s-platform">
+        <h3>1. Платформа Java: JDK / JRE / JVM</h3>
+        <div class="cheat"><ul>
+          <li><b>JDK</b> — нужен и достаточен для <u>разработки и компиляции</u> (включает компилятор <code>javac</code> + JRE).</li>
+          <li><b>JRE</b> — нужен и достаточен для <u>запуска</u> готовых программ (включает JVM + библиотеки).</li>
+          <li><b>JVM</b> — исполняет байт-код, но «сама по себе» без библиотек программу не запустит → для запуска отвечают <b>JRE</b>.</li>
+          <li>Цепочка: <code>.java</code> → <code>javac</code> → <code>.class</code> (байт-код) → <b>JVM</b>.</li>
+        </ul></div>
+        <div class="full-only">
+          <p>Java — компилируемый и одновременно интерпретируемый язык. Исходный код <code>.java</code> компилируется в платформо-независимый <b>байт-код</b> (<code>.class</code>), который выполняет виртуальная машина JVM на конкретной ОС. Отсюда принцип «Write Once, Run Anywhere».</p>
+          <table class="tbl"><tr><th>Компонент</th><th>Что включает</th><th>Для чего</th></tr>
+          <tr><td>JDK</td><td>javac + JRE + инструменты</td><td>писать и компилировать</td></tr>
+          <tr><td>JRE</td><td>JVM + стандартные библиотеки</td><td>запускать</td></tr>
+          <tr><td>JVM</td><td>исполнитель байт-кода</td><td>интерпретация/JIT</td></tr></table>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="t-sec" id="s-primitives">
+        <h3>2. Примитивные типы и переменные</h3>
+        <div class="cheat"><ul>
+          <li>8 примитивов: <code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>char</code>, <code>float</code>, <code>double</code>, <code>boolean</code>.</li>
+          <li>Целочисленные <code>byte/short/int/long</code> различаются <b>диапазоном значений</b> (1/2/4/8 байт).</li>
+          <li><code>byte</code>: <b>[-128; 127]</b>. <code>byte x = 100500;</code> → ошибка (вне диапазона).</li>
+          <li>Литералы: <code>0b101</code> = 5 (двоичный), <code>0xA1</code> = 161 (16-ричный), <code>017</code> = 8-ричный.</li>
+          <li>Имя: буквы/цифры/<code>_</code>/<code>$</code>, <b>не</b> с цифры, <b>не</b> ключевое слово. <code>123abc</code> и <code>short</code> — нельзя; <code>SHORT</code>, <code>some_name</code> — можно.</li>
+        </ul></div>
+        <div class="full-only">
+          <table class="tbl"><tr><th>Тип</th><th>Размер</th><th>Диапазон</th></tr>
+          <tr><td>byte</td><td>1 байт</td><td>−128 … 127</td></tr>
+          <tr><td>short</td><td>2 байта</td><td>−32 768 … 32 767</td></tr>
+          <tr><td>int</td><td>4 байта</td><td>≈ ±2,1 млрд (−2³¹ … 2³¹−1)</td></tr>
+          <tr><td>long</td><td>8 байт</td><td>≈ ±9,2·10¹⁸</td></tr>
+          <tr><td>char</td><td>2 байта</td><td>0 … 65535 (Unicode)</td></tr>
+          <tr><td>float / double</td><td>4 / 8 байт</td><td>с плавающей точкой</td></tr>
+          <tr><td>boolean</td><td>—</td><td>true / false</td></tr></table>
+          <p class="note">Стиль именования: переменные/методы — <code>camelCase</code>, классы — <code>PascalCase</code>, константы — <code>SCREAMING_SNAKE_CASE</code>.</p>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="t-sec" id="s-cast">
+        <h3>3. Приведение типов</h3>
+        <div class="cheat"><ul>
+          <li><b>Неявное (расширяющее)</b> — без потери данных, автоматически: <code>byte→int→long→double</code>, <code>short→double</code>.</li>
+          <li><b>Явное (сужающее)</b> — нужен каст <code>(byte)</code>, может терять данные: <code>int x=100; byte y=(byte)x;</code>.</li>
+          <li><code>byte y = x;</code> где <code>int x</code> → <b>ошибка</b> (нужно явное приведение).</li>
+          <li>Нельзя приводить <code>int</code> ↔ <code>boolean</code>.</li>
+        </ul></div>
+        <div class="full-only">
+          <p>Расширение (widening) безопасно — компилятор делает его сам. Сужение (narrowing) программист подтверждает явным кастом, беря на себя ответственность за возможную потерю/переполнение.</p>
+          <pre>int x = 100;
+byte y = x;        // ❌ ошибка компиляции
+byte z = (byte) x; // ✅ ок, явный каст
+long l = x;        // ✅ неявно (int → long)</pre>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="t-sec" id="s-operators">
+        <h3>4. Операторы: арифметика, биты, логика</h3>
+        <div class="cheat"><ul>
+          <li>Целочисленное деление отбрасывает дробную часть: <code>11/2 = 5</code>; <code>double r = 11/2;</code> → <b>5.0</b> (делятся int!).</li>
+          <li>Битовые: <code>|</code> ИЛИ, <code>&amp;</code> И, <code>^</code> XOR. Пример: <code>11|42=43</code>, <code>11&amp;42=10</code>.</li>
+          <li>Сдвиги: <code>11&lt;&lt;2 = 44</code> (×4). <code>&gt;&gt;</code> знаковый (дублирует старший бит), <code>&gt;&gt;&gt;</code> беззнаковый (вставляет 0).</li>
+          <li><b>Короткое замыкание</b>: <code>||</code> и <code>&amp;&amp;</code> могут не вычислять второй операнд; <code>|</code> и <code>&amp;</code> вычисляют <b>всегда</b>.</li>
+        </ul></div>
+        <div class="full-only">
+          <p><code>foo() || bar()</code> — <code>bar()</code> вызовется, только если <code>foo()</code> вернул <code>false</code>. А <code>foo() | bar()</code> — <code>bar()</code> вызывается всегда (есть побочные эффекты!). Аналогично <code>&amp;&amp;</code> vs <code>&amp;</code>.</p>
+          <p>Разница <code>&gt;&gt;</code> и <code>&gt;&gt;&gt;</code>: первый — арифметический (сохраняет знак, копируя старший бит), второй — логический (всегда подставляет 0 слева), важно для отрицательных чисел.</p>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="t-sec" id="s-flow">
+        <h3>5. Условия и циклы</h3>
+        <div class="cheat"><ul>
+          <li><code>&amp;&amp;</code> — И (оба условия), <code>||</code> — ИЛИ (хотя бы одно).</li>
+          <li>Циклы: <code>for</code>, <code>while</code>, <code>do…while</code> (тело хотя бы 1 раз).</li>
+          <li><b>break</b> — полностью прерывает цикл; <b>continue</b> — пропускает текущую итерацию, переходя к следующей.</li>
+          <li><code>x++</code> (постфикс) — вернёт старое значение, потом увеличит; <code>++x</code> — сначала увеличит.</li>
+        </ul></div>
+        <div class="full-only">
+          <pre>for (int i = 0; i &lt;= 10; ++i) {
+    if (i % 3 == 0) continue;        // пропустить кратные 3
+    if (i % 2 == 0) System.out.print(i); // печать чётных
+}                                     // → 24810</pre>
+          <p class="note">Пример приоритета: <code>z = ++x;</code> увеличивает x и присваивает новое значение; <code>z = z * y++;</code> использует старый y, затем y увеличивается.</p>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="t-sec" id="s-arrays">
+        <h3>6. Массивы</h3>
+        <div class="cheat"><ul>
+          <li>Значения по умолчанию: числа → <b>0</b>, <code>boolean</code> → <b>false</b>, объекты/<code>String</code> → <b>null</b>.</li>
+          <li>Массив — <b>ссылочный тип</b>: <code>int[] b = a;</code> — это та же память. Меняешь <code>b[1]</code> → меняется и <code>a[1]</code>.</li>
+          <li>Длина: <code>arr.length</code> (без скобок). Двумерный: <code>new int[3][5]</code>, <code>arr[i][j]</code>.</li>
+          <li>Выход за границы → <code>ArrayIndexOutOfBoundsException</code>.</li>
+        </ul></div>
+        <div class="full-only">
+          <pre>int[] first = {1,2,3,4,5};
+int[] second = first;   // та же ссылка!
+second[1] = 100500;
+System.out.println(first[1]); // 100500</pre>
+          <p><code>Integer[] a = new Integer[6];</code> заполнен <code>null</code> (обёртки — объекты). После <code>a[1]=456; a[3]=123;</code> → <code>null,456,null,123,null,null</code>.</p>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="t-sec" id="s-strings">
+        <h3>7. Строки (String) и null</h3>
+        <div class="cheat"><ul>
+          <li><code>String</code> — ссылочный тип. Может содержать латиницу, кириллицу, цифры, пунктуацию, эмодзи, иероглифы, escape-последовательности (<code>\n</code>, <code>\t</code>).</li>
+          <li><code>==</code> для строк сравнивает <b>ссылки</b>, <code>.equals()</code> — <b>содержимое</b>.</li>
+          <li>Вызов метода у <code>null</code> → <b>NullPointerException</b> (во время выполнения): <code>String s=null; s.length();</code>.</li>
+        </ul></div>
+        <div class="full-only">
+          <pre>String s = null;
+int len = s.length(); // компилируется, но падает с NullPointerException</pre>
+          <p>Строки в Java неизменяемы (immutable): любая «модификация» создаёт новый объект.</p>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="t-sec" id="s-methods">
+        <h3>8. Методы, сигнатура, перегрузка, передача по значению</h3>
+        <div class="cheat"><ul>
+          <li><b>Сигнатура метода</b> = <u>имя</u> + <u>типы параметров</u> (по порядку). Возвращаемый тип, модификаторы и имена параметров в сигнатуру <b>не входят</b>.</li>
+          <li><b>Перегрузка</b> — методы с одним именем, но <b>разными типами/числом параметров</b>. Различие <b>только по возвращаемому типу — ошибка</b>.</li>
+          <li>Аргументы передаются <b>по значению</b> (копия). Присваивание параметру внутри метода не меняет внешнюю переменную.</li>
+          <li>Но для массивов/объектов копируется <b>ссылка</b> → изменение содержимого (<code>arr[i]=…</code>) видно снаружи.</li>
+          <li><code>void</code> — метод ничего не возвращает; переменную типа <code>void</code> объявить нельзя.</li>
+        </ul></div>
+        <div class="full-only">
+          <pre>set(variable, 42);   // не изменит variable снаружи → печатает 10
+static void set(int variable, int value){ variable = value; }</pre>
+          <pre>// массив передан по ссылке:
+set(array, index, 42); // array[index] изменится, а index=4 внутри — нет
+static void set(int[] array, int index, int value){ array[index]=value; index=4; }</pre>
+          <p class="note">Глубокая рекурсия без базового случая → бесконечная печать и затем <code>StackOverflowError</code> (аварийное завершение).</p>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="t-sec" id="s-classes">
+        <h3>9. Классы, объекты, static, конструкторы</h3>
+        <div class="cheat"><ul>
+          <li><b>Класс</b> — описание (данные + операции). <b>Экземпляр</b> — конкретный объект. «Человек» — класс, «Вася» — экземпляр.</li>
+          <li><b>static</b>-поле — одно на весь класс (общее для всех объектов). Поле экземпляра — своё у каждого объекта.</li>
+          <li><b>static</b>-метод вызывается без объекта (<code>Class.method()</code>) и работает только со статическими полями, не с полями экземпляра.</li>
+          <li>Из <b>static</b>-метода нельзя обращаться к нестатическому полю → ошибка компиляции.</li>
+          <li>Экземпляров класса можно создать <b>сколько угодно</b>.</li>
+        </ul></div>
+        <div class="full-only">
+          <p>Если поле <code>x</code> объявлено <code>static</code>, а два объекта вызывают <code>inc()</code> — они меняют одну и ту же переменную: <code>o1.inc(10); o2.inc(25); → getX() = 35</code>.</p>
+          <p><b>Конструктор</b> инициализирует объект. <code>this(...)</code> — вызов другого конструктора этого же класса; <code>super(...)</code> — вызов конструктора родителя (должен быть первой строкой). <code>this.field = field;</code> снимает затенение имени.</p>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="t-sec" id="s-encaps">
+        <h3>10. Инкапсуляция, сокрытие, модификаторы доступа</h3>
+        <div class="cheat"><ul>
+          <li>4 модификатора доступа: <code>public</code>, <code>protected</code>, <code>private</code>, <code>package-private</code> (без слова). <code>static</code>/<code>final</code> — это <b>не</b> модификаторы доступа.</li>
+          <li><b>Инкапсуляция</b> — объединение данных и методов в одной сущности. <b>Сокрытие</b> — ограничение доступа к внутренней реализации.</li>
+          <li>Сокрытие разграничивает контракт (интерфейс) и реализацию; реализовано через модификаторы доступа. Оно <b>не</b> защищает от взлома и <b>не</b> предотвращает все нарушения инкапсуляции.</li>
+          <li>Чтобы метод был доступен наследникам из другого пакета → <code>protected</code> или <code>public</code>.</li>
+        </ul></div>
+        <div class="full-only">
+          <table class="tbl"><tr><th>Модификатор</th><th>Класс</th><th>Пакет</th><th>Наследник</th><th>Везде</th></tr>
+          <tr><td>private</td><td>✔</td><td>✘</td><td>✘</td><td>✘</td></tr>
+          <tr><td>package-private</td><td>✔</td><td>✔</td><td>✘</td><td>✘</td></tr>
+          <tr><td>protected</td><td>✔</td><td>✔</td><td>✔</td><td>✘</td></tr>
+          <tr><td>public</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr></table>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="t-sec" id="s-inherit">
+        <h3>11. Наследование и полиморфизм</h3>
+        <div class="cheat"><ul>
+          <li>Класс наследует <b>ровно один</b> класс (<code>extends</code>), но реализует <b>много</b> интерфейсов (<code>implements</code>).</li>
+          <li><b>Полиморфизм</b> — обработка разных типов единообразно; способность наследника переопределять методы родителя.</li>
+          <li><b>Динамическая диспетчеризация</b>: вызывается метод <u>реального</u> типа объекта, даже если ссылка типа родителя/интерфейса. Каст <code>(A)obj</code> тип <b>не меняет</b>.</li>
+          <li><code>@Override</code> + <code>super.method()</code> — вызов версии родителя.</li>
+        </ul></div>
+        <div class="full-only">
+          <pre>B b = new B(10);
+// B.foo вызывает super.foo(x-1) → A.foo вызывает bar(x*2),
+// но bar() переопределён в B → динамически зовётся B.bar
+// → "Second: 18" затем "Second: 10"</pre>
+          <p>Если <code>B extends A implements I</code> и <code>B.foo()</code> печатает 5, то любой вызов через ссылку <code>I</code>, <code>A</code> или <code>B</code> на объекте <code>new B()</code> печатает 5 — решает реальный тип.</p>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="t-sec" id="s-abstract">
+        <h3>12. Абстрактные классы и интерфейсы</h3>
+        <div class="cheat"><ul>
+          <li>Интерфейс — контракт (набор методов). Класс может реализовать <b>несколько</b> интерфейсов; интерфейс может <code>extends</code> несколько интерфейсов.</li>
+          <li>Класс, реализуя интерфейс, <b>обязан</b> реализовать все его методы (или быть абстрактным).</li>
+          <li>Абстрактный класс: может реализовывать интерфейс, может наследоваться от обычного класса, может иметь <code>private</code>/<code>static</code>-методы и обычные методы. Наследовать может <b>не более одного</b> класса.</li>
+          <li>В интерфейсе можно дать реализацию через <code>default</code> и <code>private</code> методы. <code>abstract</code>+<code>final</code> вместе — нельзя.</li>
+        </ul></div>
+        <div class="full-only">
+          <pre>public interface SomeInterface {
+    default void m() { /* реализация по умолчанию */ }
+    private void helper() { /* приватный метод интерфейса */ }
+}</pre>
+          <p class="warn">@Override на методе без соответствующего метода интерфейса/родителя → ошибка компиляции (как в классе, который ничего не реализует, но пишет <code>@Override</code>).</p>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="t-sec" id="s-aggr">
+        <h3>13. Агрегация и композиция</h3>
+        <div class="cheat"><ul>
+          <li>Оба — отношение «содержит» (<i>has-a</i>).</li>
+          <li><b>Композиция</b>: целое контролирует жизненный цикл части — часть не существует без целого (факультет без университета). Сильная связь.</li>
+          <li><b>Агрегация</b>: части существуют независимо (колёса можно снять и поставить на другую машину). Слабая связь.</li>
+        </ul></div>
+        <div class="full-only">
+          <p>Композиция обычно реализуется созданием части внутри целого; агрегация — передачей готового объекта снаружи (через конструктор/сеттер).</p>
+        </div>
+      </div>
+
+      <!-- 14 -->
+      <div class="t-sec" id="s-solid">
+        <h3>14. SOLID, ООП-принципы, модульность</h3>
+        <div class="cheat"><ul>
+          <li>4 кита ООП: <b>Абстракция, Инкапсуляция, Наследование, Полиморфизм</b> (не «инфляция/рекурсия» 🙂).</li>
+          <li><b>SOLID:</b> S — Single Responsibility, O — Open-Closed, L — Liskov Substitution, I — Interface Segregation, D — Dependency Inversion.</li>
+          <li><b>Модульность</b>: код разбит на независимые взаимозаменяемые компоненты; каждый модуль инкапсулирует логику и предоставляет интерфейс.</li>
+        </ul></div>
+        <div class="full-only">
+          <ul>
+            <li><b>S</b> — у класса одна причина для изменения (одна ответственность).</li>
+            <li><b>O</b> — открыт для расширения, закрыт для модификации.</li>
+            <li><b>L</b> — наследника можно подставить вместо родителя без поломки.</li>
+            <li><b>I</b> — много мелких интерфейсов лучше одного «толстого».</li>
+            <li><b>D</b> — зависеть от абстракций, а не от конкретных классов.</li>
+          </ul>
+          <p class="note">Проблема «Квадрат-Прямоугольник» — классический пример нарушения принципа Лисков: <code>Square extends Rectangle</code> ломает ожидания (изменение ширины меняет высоту). Решать наследованием не следует.</p>
+        </div>
+      </div>
+
+      <!-- 15 -->
+      <div class="t-sec" id="s-exc">
+        <h3>15. Исключения</h3>
+        <div class="cheat"><ul>
+          <li>Иерархия: <code>Throwable</code> → <code>Error</code> и <code>Exception</code> → <code>RuntimeException</code>.</li>
+          <li><b>Непроверяемые (unchecked)</b>: <code>Error</code>, <code>RuntimeException</code> и его наследники (<code>NullPointerException</code>, <code>IllegalArgumentException</code>, <code>ArrayIndexOutOfBounds…</code>).</li>
+          <li><b>Проверяемые (checked)</b>: <code>Exception</code> (кроме Runtime), напр. <code>IOException</code> — компилятор требует обработки.</li>
+          <li><code>catch (RuntimeException e)</code> поймает <code>RuntimeException</code> и его подтипы (<code>IllegalArgumentException</code>), но не <code>Error</code>/<code>IOException</code>.</li>
+        </ul></div>
+        <div class="full-only">
+          <pre>try { foo(-2); }
+catch (RuntimeException e) { System.out.println("Done"); }
+// "Done" напечатается, если foo бросает RuntimeException или его наследника
+// (RuntimeException, IllegalArgumentException), но НЕ Error/IOException/Throwable</pre>
+        </div>
+      </div>
+
+      <!-- 16 -->
+      <div class="t-sec" id="s-generics">
+        <h3>16. Обобщения (Generics) и wildcards</h3>
+        <div class="cheat"><ul>
+          <li><code>List&lt;A&gt;</code> и <code>List&lt;B&gt;</code> <b>не</b> совместимы, даже если <code>B extends A</code> (инвариантность).</li>
+          <li><code>List&lt;? extends A&gt;</code> — «какой-то подтип A»: из него можно <b>читать</b> (как A), но <b>нельзя добавлять</b> (кроме null).</li>
+          <li>В <code>List&lt;A&gt;</code> можно <code>add(new A())</code> и <code>add(new B())</code> (B — подтип A), но не <code>add(new Object())</code>.</li>
+          <li>Обобщения дают типобезопасность на этапе компиляции.</li>
+        </ul></div>
+        <div class="full-only">
+          <pre>List&lt;? extends A&gt; listA = new ArrayList&lt;B&gt;(); // ок
+A a = listA.get(0);     // ок (читаем как A)
+listA.add(new A());     // ❌ нельзя добавлять в ? extends</pre>
+        </div>
+      </div>
+
+      <!-- 17 -->
+      <div class="t-sec" id="s-lambda">
+        <h3>17. Лямбды, функциональные интерфейсы, Stream API</h3>
+        <div class="cheat"><ul>
+          <li>Лямбда заменяет реализацию <b>функционального интерфейса</b> (один абстрактный метод). <code>Function&lt;Integer,Integer&gt; f = x -&gt; x/9;</code></li>
+          <li>Лямбда: параметров может быть сколько угодно (в т.ч. 0); возвращать значение не обязана.</li>
+          <li>Stream: <code>filter</code> (отбор), <code>map</code> (преобразование), <code>peek</code> (подсмотреть), <code>forEach</code> (действие). Обрабатывается <b>поэлементно</b> по конвейеру.</li>
+          <li><code>x % 2 == 1</code> — нечётные. <code>map(x-&gt;x+sep)</code> где x — Integer + String → строка.</li>
+        </ul></div>
+        <div class="full-only">
+          <pre>List.of(3,2,6,5).stream()
+   .filter(x -&gt; x % 2 == 1)   // 3,5
+   .peek(System.out::print)   // печать ДО map
+   .map(x -&gt; x * 2)
+   .forEach(System.out::print);
+// порядок поэлементный: 3→6, 5→10  ⇒ 36510</pre>
+        </div>
+      </div>
+
+      <!-- 18 -->
+      <div class="t-sec" id="s-misc">
+        <h3>18. Типизация, аннотации, equals, final, тестирование</h3>
+        <div class="cheat"><ul>
+          <li><b>Статическая типизация</b>: типы проверяются на <u>компиляции</u> (Java). Динамическая — во время выполнения (Python).</li>
+          <li><b>Аннотации</b> (<code>@Override</code>, <code>@Deprecated</code>) — метаданные; программист может создавать свои (<code>@interface</code>).</li>
+          <li><code>==</code> для объектов — сравнение ссылок; <code>equals()</code> — структурное сравнение (можно переопределить). По умолчанию <code>equals</code> = сравнение ссылок.</li>
+          <li><code>final</code>-класс нельзя наследовать; <code>final</code>-переменную нельзя переприсвоить.</li>
+          <li>Тестирование <b>не</b> доказывает отсутствие ошибок. Покрытие показывает, какие участки не протестированы. «Белый ящик» = тесты со знанием кода.</li>
+          <li><b>Верификация</b> — «делаем ли продукт правильно» (соответствие спецификации); <b>валидация</b> — «тот ли продукт делаем» (соответствие потребностям).</li>
+        </ul></div>
+        <div class="full-only">
+          <p>Что может быть частью класса: <b>поля</b> и <b>методы</b> (в Java нет деструкторов, делегатов и перегрузки операторов).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTS ============ -->
+  <section id="tab-tests" class="panel">
+    <div class="glass" id="testSetup">
+      <h2 class="sec">📝 Тренировочный тест</h2>
+      <p class="muted">Вопросы из обоих демо-вариантов + похожие. Каждый новый тест — вопросы и варианты ответов перемешиваются заново.</p>
+      <div class="setup-row" style="margin-top:14px;">
+        <div class="field">
+          <label>Сколько вопросов?</label>
+          <div class="count-pills" id="countPills">
+            <button data-n="5">5</button>
+            <button data-n="10" class="on">10</button>
+            <button data-n="20">20</button>
+            <button data-n="0">Все</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>или своё число</label>
+          <input type="number" id="customN" min="1" placeholder="напр. 15">
+        </div>
+        <button class="btn" id="startBtn">🐸 Начать тест</button>
+      </div>
+      <p class="muted" id="bankInfo" style="margin-top:14px;"></p>
+    </div>
+
+    <div id="quizArea"></div>
+  </section>
+
+  <!-- ============ HISTORY ============ -->
+  <section id="tab-history" class="panel">
+    <div class="glass">
+      <div class="flex-between">
+        <h2 class="sec" style="margin:0;">🕓 История тестов</h2>
+        <button class="btn ghost small" id="clearHist">Очистить историю</button>
+      </div>
+      <p class="muted" style="margin:10px 0 0;">Здесь сохраняются твои пройденные тесты. Открой любой, чтобы разобрать ошибки — для неверных ответов есть объяснение, почему так.</p>
+    </div>
+    <div id="histList"></div>
+    <div id="histReview"></div>
+  </section>
+
+  <!-- ============ ACHIEVEMENTS ============ -->
+  <section id="tab-ach" class="panel">
+    <div class="glass">
+      <h2 class="sec">🏆 Достижения болота</h2>
+      <div class="level-bar">
+        <span class="level-emoji" id="levelEmoji">🥚</span>
+        <div class="level-track">
+          <div class="flex-between"><b id="levelName">Икринка</b><span class="muted" id="levelXp"></span></div>
+          <div class="xp-bar"><i id="xpFill" style="width:0%"></i></div>
+          <p class="muted" id="levelHint" style="margin:6px 0 0;"></p>
+        </div>
+      </div>
+    </div>
+    <div class="glass">
+      <div class="flex-between">
+        <h3 style="margin:0;">Коллекция ачивок</h3>
+        <span class="muted" id="achCount"></span>
+      </div>
+      <div class="ach-grid" id="achGrid" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ==================== БАНК ВОПРОСОВ ====================
+   correct — массив индексов правильных вариантов (в исходном порядке opts).
+   Варианты и вопросы перемешиваются при каждом запуске теста. */
+const BANK = [
+ {topic:"Платформа",q:"Какой компонент обязателен и достаточен для разработки и компиляции программ на Java?",
+  opts:["JDK","JRE","JVM","Только текстовый редактор"],correct:[0],
+  explain:"JDK включает компилятор javac и сам JRE. JRE/JVM умеют только запускать готовый байт-код, но не компилировать."},
+ {topic:"Платформа",q:"Какой компонент обязателен и достаточен для запуска готовых Java-программ?",
+  opts:["JRE","JDK","JVM","Компилятор javac"],correct:[0],
+  explain:"JRE = JVM + стандартные библиотеки. Этого достаточно для запуска. JDK избыточен (содержит ещё и инструменты разработки)."},
+ {topic:"Платформа",q:"Какой компонент необходим и достаточен для выполнения уже скомпилированного байт-кода?",
+  opts:["JRE","JVM","JDK","Компилятор"],correct:[0],
+  explain:"Хотя байт-код исполняет JVM, для реального запуска нужны и стандартные библиотеки, то есть JRE целиком."},
+ {topic:"Типы",q:"Корректен ли код: byte x = 100500;?",
+  opts:["Нет, значение выходит за диапазон byte","Да, всё корректно","Нет, byte нельзя инициализировать числом","Да, но будет предупреждение"],correct:[0],
+  explain:"Диапазон byte: [-128; 127]. 100500 в него не помещается → ошибка компиляции."},
+ {topic:"Типы",q:"Чем отличаются примитивные типы byte, short, int и long?",
+  opts:["Диапазоном значений (размером в байтах)","Только синтаксисом объявления","Скоростью работы процессора","Ничем, это синонимы"],correct:[0],
+  explain:"Все четыре — целочисленные, различаются размером (1/2/4/8 байт) и, как следствие, диапазоном значений."},
+ {topic:"Типы",q:"Выберите все имена переменных, допустимые в Java.",multi:true,
+  opts:["someName","SOME_NAME","some_name","123someName","short","SHORT"],correct:[0,1,2,5],
+  explain:"Имя не может начинаться с цифры (123someName) и не может совпадать с ключевым словом (short — имя примитивного типа). SHORT — обычный идентификатор, можно."},
+ {topic:"Типы",q:"Между какими парами типов допустимо неявное приведение?",multi:true,
+  opts:["От int к long","От byte к int","От short к double","От int к short","От double к int","От int к boolean"],correct:[0,1,2],
+  explain:"Неявно (без потери данных) идёт только расширение: int→long, byte→int, short→double. Сужение (int→short, double→int) и int↔boolean требуют явного каста или вообще запрещены."},
+ {topic:"Типы",q:"Корректен ли код, если int x = 100; byte y = x;?",
+  opts:["Нет, нужно явное приведение типов","Да, всё корректно","Да, но значение обнулится","Нет, byte несовместим с int"],correct:[0],
+  explain:"int → byte это сужение, оно не выполняется неявно. Нужно byte y = (byte) x;."},
+ {topic:"Литералы",q:"Является ли код корректным и что выведет: int x = 0b101; System.out.println(x);?",
+  opts:["Выведет 5","Выведет 101","Ошибка компиляции","Выведет 0"],correct:[0],
+  explain:"0b101 — двоичный литерал, равен 1·4 + 0·2 + 1 = 5."},
+ {topic:"Литералы",q:"Что выведет: int x = 0xA1; System.out.println(x);?",
+  opts:["161","10","A1","Ошибка"],correct:[0],
+  explain:"0xA1 — шестнадцатеричный литерал: A=10, 1=1 ⇒ 10·16 + 1 = 161."},
+ {topic:"Биты",q:"Что выведет: int x=11, y=42; System.out.println(x | y);?",
+  opts:["43","53","10","11"],correct:[0],
+  explain:"11 = 01011, 42 = 101010. Побитовое ИЛИ → 101011 = 43."},
+ {topic:"Биты",q:"Что выведет: int x=11, y=42; System.out.println(x & y);?",
+  opts:["10","43","2","0"],correct:[0],
+  explain:"11 = 001011, 42 = 101010. Побитовое И → 001010 = 10."},
+ {topic:"Биты",q:"Что выведет: int x=11; int y = x << 2; System.out.println(y);?",
+  opts:["44","13","22","88"],correct:[0],
+  explain:"Сдвиг влево на 2 = умножение на 4: 11·4 = 44."},
+ {topic:"Биты",q:"В чём отличие операторов >> и >>> в Java?",
+  opts:[">> сохраняет знак (дублирует старший бит), >>> вставляет 0",">>> сохраняет знак, >> вставляет 0","Они полностью идентичны",">> только для long, >>> только для int"],correct:[0],
+  explain:">> — арифметический сдвиг (копирует старший знаковый бит). >>> — логический (всегда подставляет 0 слева). Разница видна на отрицательных числах."},
+ {topic:"Логика",q:"Методы foo и bar возвращают boolean. Чем отличается foo()||bar() от foo()|bar()?",
+  opts:["В первом bar() вызовется только если foo() вернул false; во втором bar() вызывается всегда","Ничем, результат одинаковый","Во втором bar() не вызывается никогда","Первый не компилируется"],correct:[0],
+  explain:"|| — короткое замыкание: при foo()==true bar() пропускается. | вычисляет оба операнда всегда (важно при побочных эффектах)."},
+ {topic:"Логика",q:"Вместо PLACEHOLDER вставляют оператор: boolean res = foo(1,2) PLACEHOLDER bar(\"Hello\"); где foo(1,2) возвращает true. При каких операторах напечатается \"Hello\" (его печатает bar)?",multi:true,
+  opts:["|","&&","&","||","+","*"],correct:[0,1,2],
+  explain:"bar выполнится, если оператор вычисляет правый операнд при левом true: | и & вычисляют всегда, && при true вычисляет правый. || при true пропускает bar. + и * к boolean неприменимы (ошибка)."},
+ {topic:"Деление",q:"Что сохранится в result: int x=11, y=2; double result = x / y;?",
+  opts:["5.0 (деление целочисленное, потом расширение)","5.5","5","6.0"],correct:[0],
+  explain:"x и y — int, поэтому x/y = 5 (целочисленно). Затем 5 расширяется до double → 5.0."},
+ {topic:"Деление",q:"Что сохранится в result: int x=11, y=2; int result = x / y;?",
+  opts:["5","5.5","6","2"],correct:[0],
+  explain:"Целочисленное деление отбрасывает дробную часть: 11/2 = 5."},
+ {topic:"Условия",q:"if (x > 0 && x < 10) печатает \"OK\". Для каких значений x напечатается OK?",multi:true,
+  opts:["x = 9","x = 1","x = 5","x = -10","x = 10","x = 0"],correct:[0,1,2],
+  explain:"Нужно одновременно x>0 И x<10, то есть строго от 1 до 9. Подходят 9, 1, 5. Граничные 10 и 0 — нет."},
+ {topic:"Условия",q:"if (x <= 0 || x >= 10) печатает \"OK\". Для каких значений x напечатается OK?",multi:true,
+  opts:["x = -10","x = 10","x = -9","x = 0","x = 9","x = 5"],correct:[0,1,2,3],
+  explain:"Достаточно одного: x≤0 ИЛИ x≥10. Подходят -10, 10, -9, 0. А 9, 1, 5 — внутри (0;10), не подходят."},
+ {topic:"Циклы",q:"Что выведет: for(int i=0;i<=10;++i){ if(i%2==0) System.out.println(i); }?",
+  opts:["0 2 4 6 8 10 (каждое с новой строки)","1 3 5 7 9","0 1 2 3 ... 10","Ничего"],correct:[0],
+  explain:"Печатаются только чётные i от 0 до 10 включительно: 0,2,4,6,8,10."},
+ {topic:"Циклы",q:"В чём отличие break и continue?",
+  opts:["break полностью прерывает цикл, continue пропускает текущую итерацию","continue прерывает цикл, break пропускает итерацию","Оба полностью прерывают цикл","Оба пропускают одну итерацию"],correct:[0],
+  explain:"break выходит из цикла целиком. continue переходит к следующей итерации, пропуская остаток тела."},
+ {topic:"Циклы",q:"Что выведет код:\nint x=-5; int result=1;\ndo { result+=1; x+=1; } while (x>0 && x<10);\nresult+=1;\nSystem.out.println(result);",
+  code:"int x = -5;\nint result = 1;\ndo {\n    result += 1;\n    x += 1;\n} while (x > 0 && x < 10);\nresult += 1;\nSystem.out.println(result);",
+  opts:["3","8","2","17"],correct:[0],
+  explain:"do..while выполнит тело один раз: result=2, x=-4. Условие (-4>0) ложно → выход. Затем result+=1 → 3."},
+ {topic:"Циклы",q:"Что выведет:\nfor(int i=0;i<=10;++i){ if(i%3==0) continue; if(i%2==0) System.out.print(i); }",
+  code:"for (int i = 0; i <= 10; ++i) {\n    if (i % 3 == 0) continue;\n    if (i % 2 == 0) System.out.print(i);\n}",
+  opts:["24810","2468","0246810","246"],correct:[0],
+  explain:"Пропускаем кратные 3 (0,3,6,9). Из оставшихся печатаем чётные: 2,4,8,10 → \"24810\"."},
+ {topic:"Массивы",q:"При отсутствии явной инициализации элементов массива (выберите все верные):",multi:true,
+  opts:["int[] arr = new int[5] заполнен 0","boolean[] arr = new boolean[5] заполнен false","boolean[] arr = new boolean[5] заполнен true","String[] arr = new String[5] заполнен пустыми строками"],correct:[0,1],
+  explain:"Числовые типы → 0, boolean → false. Ссылочные (String) → null, а не пустая строка."},
+ {topic:"Массивы",q:"Что выведет:\nint[] first={1,2,3,4,5};\nint[] second=first;\nsecond[1]=100500;\nSystem.out.println(first[1]);",
+  code:"int[] first = { 1, 2, 3, 4, 5 };\nint[] second = first;\nsecond[1] = 100500;\nSystem.out.println(first[1]);",
+  opts:["100500","2","Ошибка компиляции","null"],correct:[0],
+  explain:"second = first копирует ссылку, а не массив. second и first указывают на одну память → изменение видно через first."},
+ {topic:"Массивы",q:"Что выведет:\nInteger[] a = new Integer[6]; a[1]=456; a[3]=123; — перечислите элементы.",
+  code:"Integer[] array = new Integer[6];\narray[1] = 456;\narray[3] = 123;",
+  opts:["null,456,null,123,null,null","0,456,0,123,0,0","456,123,0,0,0,0","Ошибка"],correct:[0],
+  explain:"Integer — ссылочный тип, по умолчанию null (не 0). Заполнены только индексы 1 и 3."},
+ {topic:"Строки",q:"Что произойдёт: String s=null; int len=s.length(); System.out.println(len);?",
+  opts:["Скомпилируется, но упадёт с NullPointerException","Напечатает 0","Ошибка компиляции","Напечатает -1"],correct:[0],
+  explain:"Вызов метода у null приводит к NullPointerException во время выполнения. На этапе компиляции ошибки нет."},
+ {topic:"Строки",q:"Какие символы можно использовать в значениях типа String?",multi:true,
+  opts:["Латинские буквы","Кириллицу","Цифры","Эмодзи","Иероглифы","Escape-последовательности"],correct:[0,1,2,3,4,5],
+  explain:"String хранит Unicode — подходят любые символы: латиница, кириллица, цифры, пунктуация, эмодзи, иероглифы и escape-последовательности (\\n, \\t...)."},
+ {topic:"Методы",q:"Что входит в сигнатуру метода?",multi:true,
+  opts:["Типы параметров","Имя метода","Тип возвращаемого значения","Модификаторы доступа","Имена параметров","Тело метода"],correct:[0,1],
+  explain:"Сигнатура = имя метода + типы параметров (по порядку). Возвращаемый тип, модификаторы, имена параметров и тело в неё не входят."},
+ {topic:"Методы",q:"Дан метод public static int sum(int x, int y). Какие методы можно добавить в тот же класс без ошибки (перегрузка)?",multi:true,
+  opts:["public static int sum(int x, int y, int z)","public static String sum(String x, String y)","public static void sum(int first, int second)","public static long sum(int x, int y)"],correct:[0,1],
+  explain:"Перегрузка различается типами/числом параметров. Добавить параметр (1) и сменить типы (2) — ок. А (3) и (4) отличаются только возвращаемым типом и/или именами параметров → ошибка."},
+ {topic:"Методы",q:"Что напечатает:\nint variable=10; set(variable,42); println(variable);\nstatic void set(int variable,int value){ variable=value; }",
+  code:"public static void main(String[] args) {\n    int variable = 10;\n    set(variable, 42);\n    System.out.println(variable);\n}\npublic static void set(int variable, int value) {\n    variable = value;\n}",
+  opts:["10","42","0","Ошибка компиляции"],correct:[0],
+  explain:"Аргументы передаются по значению. Внутри set меняется копия, внешняя variable остаётся 10."},
+ {topic:"Методы",q:"Что выведет:\nint[] array={1,2,3,4,5}; int index=3; set(array,index,42); println(array[index]);\nstatic void set(int[] array,int index,int value){ array[index]=value; index=4; }",
+  code:"int[] array = { 1, 2, 3, 4, 5 };\nint index = 3;\nset(array, index, 42);\nSystem.out.println(array[index]);\n// void set(int[] array, int index, int value){ array[index]=value; index=4; }",
+  opts:["42","2","4","Ошибка"],correct:[0],
+  explain:"Массив передан по ссылке: array[3]=42 виден снаружи. А index=4 внутри метода — лишь локальная копия, снаружи index остался 3 → печатается array[3]=42."},
+ {topic:"Рекурсия",q:"main вызывает foo(0); метод foo печатает param и вызывает foo(param+1). Что произойдёт?",
+  code:"public static void foo(int param) {\n    System.out.println(param);\n    foo(param + 1);\n}",
+  opts:["Будет печатать числа и затем аварийно завершится (StackOverflowError)","Напечатает только 0","Никогда не завершится, печатая числа бесконечно","Ошибка компиляции"],correct:[0],
+  explain:"Нет базового случая → бесконечная рекурсия. Стек вызовов переполнится и программа упадёт с StackOverflowError, успев напечатать конечное число значений."},
+ {topic:"Классы",q:"x объявлено как private int x=0 (нестатическое). Метод inc — static и делает x+=value. Что будет?",
+  code:"public class SomeClass {\n    private int x = 0;\n    public static void inc(int value) { x += value; }\n    public static int getX() { return x; }\n}",
+  opts:["Ошибка компиляции","Напечатает 35","Напечатает 0","Упадёт при выполнении"],correct:[0],
+  explain:"Статический метод не может обращаться к нестатическому полю экземпляра x → ошибка компиляции."},
+ {topic:"Классы",q:"x объявлено как private static int x=0; inc — нестатический. o1.inc(10); o2.inc(25); println(getX());",
+  code:"public class SomeClass {\n    private static int x = 0;\n    public void inc(int value) { x += value; }\n    public static int getX() { return x; }\n}",
+  opts:["35","10","0","25"],correct:[0],
+  explain:"Поле static — общее для всех объектов. o1.inc(10) и o2.inc(25) меняют одну переменную: 0+10+25 = 35."},
+ {topic:"Классы",q:"Сколько экземпляров одного класса можно создать в программе?",
+  opts:["Сколько угодно","Не более одного","Ровно один","Не более десяти"],correct:[0],
+  explain:"Ограничений нет — можно создавать произвольное число объектов одного класса."},
+ {topic:"ООП",q:"В чём отличие класса и экземпляра?",
+  opts:["Класс — описание данных и операций; экземпляр — конкретный объект этого класса","Класс — это объект, а экземпляр — переменная","Это синонимы","Экземпляр — описание, класс — конкретный объект"],correct:[0],
+  explain:"Класс задаёт структуру (поля + методы). Экземпляр — конкретный объект. «Человек» — класс, «Вася Петров» — экземпляр."},
+ {topic:"ООП",q:"Основные понятия ООП — это:",multi:true,
+  opts:["Абстракция","Инкапсуляция","Наследование","Полиморфизм","Инфляция","Рекурсия"],correct:[0,1,2,3],
+  explain:"Четыре кита ООП: абстракция, инкапсуляция, наследование, полиморфизм. «Инфляция» и «рекурсия» к ним не относятся."},
+ {topic:"ООП",q:"Полиморфизм — это:",
+  opts:["Свойство систем единообразно обрабатывать данные разных типов","Свойство классов скрывать реализацию","Термин, не относящийся к ООП","Способ объявления переменных"],correct:[0],
+  explain:"Полиморфизм — единообразная обработка разных типов (в т.ч. способность наследников переопределять методы родителя)."},
+ {topic:"Доступ",q:"Метод объявлен в классе P пакета P. Какие модификаторы дадут к нему доступ наследникам из другого пакета Q?",multi:true,
+  opts:["protected","public","private","package-private"],correct:[0,1],
+  explain:"private — только внутри класса, package-private — только внутри пакета. Наследникам из другого пакета подходят protected и public."},
+ {topic:"Доступ",q:"Какие из перечисленного являются модификаторами доступа в Java?",multi:true,
+  opts:["public","protected","private","package-private","static","final"],correct:[0,1,2,3],
+  explain:"Модификаторы доступа: public, protected, private, package-private (по умолчанию). static и final — модификаторы, но не доступа."},
+ {topic:"Сокрытие",q:"Сокрытие (выберите все подходящие):",multi:true,
+  opts:["разграничивает контракт класса и его внутреннюю реализацию","реализовано в Java через модификаторы доступа","предотвращает все возможные нарушения инкапсуляции","защищает от взлома программы злоумышленником"],correct:[0,1],
+  explain:"Сокрытие отделяет интерфейс от реализации и реализовано модификаторами доступа. Но оно не панацея: от взлома и всех нарушений инкапсуляции не защищает."},
+ {topic:"Наследование",q:"Какие объявления класса C НЕ вызовут ошибку (I1,I2 — интерфейсы, AC1,AC2 — абстрактные классы)?",multi:true,
+  opts:["class C implements I1","class C implements I1, I2","class C extends AC1","class C extends AC1 implements I1","class C extends AC1, AC2","class C extends I1"],correct:[0,1,2,3],
+  explain:"Класс реализует сколько угодно интерфейсов, но наследует только один класс. Нельзя extends двух классов и нельзя extends интерфейса (его реализуют через implements)."},
+ {topic:"Наследование",q:"I — интерфейс с foo(). A implements I печатает 6. B extends A implements I печатает 5. Какие вызовы выведут 5?",multi:true,
+  opts:["new B().foo()","((I) new B()).foo()","((A) new B()).foo()","new A().foo()"],correct:[0,1,2],
+  explain:"Решает реальный тип объекта (динамическая диспетчеризация). Объект new B() всегда вызывает B.foo()=5, независимо от типа ссылки. new A() — это объект A, печатает 6."},
+ {topic:"Наследование",q:"Что напечатает B b = new B(10)? B(int x){foo(x);bar(x);} B.foo вызывает super.foo(x-1); bar переопределён в B; A.foo(x) вызывает bar(x*2).",
+  code:"class A { void foo(int x){ bar(x*2); } void bar(int x){ print(\"First: \"+x); } }\nclass B extends A {\n  B(int x){ foo(x); bar(x); }\n  @Override void foo(int x){ super.foo(x-1); }\n  @Override void bar(int x){ print(\"Second: \"+x); }\n}",
+  opts:["Second: 18 / Second: 10","First: 18 / First: 10","Second: 20 / Second: 10","First: 20 / Second: 10"],correct:[0],
+  explain:"foo(10)→B.foo→super.foo(9)→A.foo вызывает bar(9*2=18); bar динамически = B.bar → \"Second: 18\". Затем bar(10) → B.bar → \"Second: 10\"."},
+ {topic:"Интерфейсы",q:"Даны интерфейсы First{foo();}, Second{bar();}, Third extends First,Second{qux();}. Какие классы скомпилируются?",multi:true,
+  opts:["class Ans1 implements First { @Override foo(){} }","class Ans3 implements First, Second { foo(){} bar(){} }","class Ans2 implements Third { qux(){} }","class Ans4 { @Override foo(){} }"],correct:[0,1],
+  explain:"Класс обязан реализовать ВСЕ методы интерфейса. Ans2 не реализовал foo и bar из Third. Ans4 ничего не реализует, но пишет @Override — ошибка."},
+ {topic:"Интерфейсы",q:"Можно ли в интерфейсе определить метод с реализацией?",
+  opts:["Да, через default или private методы","Нет, в интерфейсе только абстрактные методы","Да, но только static без тела","Только если интерфейс abstract"],correct:[0],
+  explain:"С Java 8 интерфейсы могут иметь default-методы с реализацией, а с Java 9 — ещё и private-методы."},
+ {topic:"Абстракция",q:"Выберите верные утверждения об абстрактных классах:",multi:true,
+  opts:["Абстрактный класс может реализовывать интерфейс","Абстрактный класс может наследоваться от не-абстрактного класса","Абстрактный класс обязан иметь хотя бы одно абстрактное поле","Абстрактный класс должен быть обобщённым"],correct:[0,1],
+  explain:"Абстрактный класс свободно реализует интерфейсы и наследует обычные классы. Понятия «абстрактное поле» в Java нет, и обобщённость не требуется."},
+ {topic:"Абстракция",q:"Сколько классов может наследовать (extends) один класс в Java?",
+  opts:["Не более одного","Сколько угодно","Ровно один","Не более трёх"],correct:[0],
+  explain:"В Java одиночное наследование классов: extends только один класс (но implements — много интерфейсов)."},
+ {topic:"Композиция",q:"Объясните разницу: какое утверждение верно про композицию и агрегацию?",
+  opts:["При композиции часть не существует без целого; при агрегации объекты независимы","При агрегации часть не существует без целого","Это одно и то же отношение","Композиция — это про наследование"],correct:[0],
+  explain:"Оба — отношение has-a. Композиция: жизненный цикл части контролирует целое (факультет без вуза не существует). Агрегация: части независимы (колесо можно переставить)."},
+ {topic:"SOLID",q:"Что из перечисленного входит в принципы SOLID?",multi:true,
+  opts:["Single Responsibility","Open-Closed","Liskov Substitution","Dependency Inversion","Don't Repeat Yourself","KISS"],correct:[0,1,2,3],
+  explain:"SOLID = Single Responsibility, Open-Closed, Liskov Substitution, Interface Segregation, Dependency Inversion. DRY и KISS — отдельные принципы, не часть SOLID."},
+ {topic:"Исключения",q:"Какие типы относятся к непроверяемым (unchecked) исключениям?",multi:true,
+  opts:["Error","RuntimeException","NullPointerException","IllegalArgumentException","IOException","Exception"],correct:[0,1,2,3],
+  explain:"Unchecked = Error и RuntimeException с наследниками (NullPointerException, IllegalArgumentException). IOException и сам Exception (кроме Runtime) — checked."},
+ {topic:"Исключения",q:"foo(-2) бросает исключение; catch(RuntimeException e) печатает \"Done\". Какой тип на месте throw приведёт к печати \"Done\"?",multi:true,
+  opts:["RuntimeException","IllegalArgumentException","IOException","Error","StackOverflowError","Throwable"],correct:[0,1],
+  explain:"catch(RuntimeException) ловит RuntimeException и его подтипы (IllegalArgumentException). IOException, Error, StackOverflowError (это Error) и Throwable не являются подтипами RuntimeException."},
+ {topic:"Generics",q:"List<A> listA; List<B> listB; B extends A. Что можно подставить, чтобы код скомпилировался?",multi:true,
+  opts:["listA.add(new A())","listA.add(new B())","listA = listB","listB = listA"],correct:[0,1],
+  explain:"В List<A> можно добавлять A и его подтип B. Но List<A> и List<B> несовместимы (инвариантность), поэтому присваивания listA=listB и listB=listA запрещены."},
+ {topic:"Generics",q:"List<? extends A> listA; List<? extends B> listB; B extends A. Что скомпилируется?",multi:true,
+  opts:["listA = new ArrayList<B>()","listA = listB","A a = listA.get(0)","listA.add(new A())"],correct:[0,1,2],
+  explain:"Из <? extends A> можно читать как A. Присваивать совместимые wildcard-списки можно. Но добавлять в <? extends> нельзя (компилятор не знает точный тип) — listA.add(...) запрещён."},
+ {topic:"Лямбды",q:"Дан метод foo(Function<Integer,Integer> f), печатающий f.apply(18) и f.apply(45). Какая лямбда выведет 2 и 5?",
+  opts:["foo(x -> x / 9)","foo(x -> x - 16)","foo(x -> x % 9)","foo(x -> x / 10)"],correct:[0],
+  explain:"18/9 = 2, 45/9 = 5 (целочисленное деление). Остальные варианты не дают одновременно 2 и 5."},
+ {topic:"Лямбды",q:"Выберите верные утверждения о лямбда-выражениях:",multi:true,
+  opts:["Могут иметь сколько угодно параметров","НЕ обязаны иметь возвращаемое значение","Могут использоваться вместо функциональных интерфейсов","Обязаны иметь хотя бы один параметр"],correct:[0,1,2],
+  explain:"Лямбда может иметь 0+ параметров, может ничего не возвращать и подставляется вместо функционального интерфейса. Обязательного параметра нет: () -> ... допустимо."},
+ {topic:"Stream",q:"Что выведет:\nList.of(3,2,6,5).stream().filter(x->x%2==1).peek(System.out::print).map(x->x*2).forEach(System.out::print);",
+  code:"List<Integer> list = List.of(3, 2, 6, 5);\nlist.stream()\n    .filter(x -> x % 2 == 1)\n    .peek(System.out::print)\n    .map(x -> x * 2)\n    .forEach(System.out::print);",
+  opts:["36510","35610","3265","61035"],correct:[0],
+  explain:"Нечётные: 3 и 5. Поток поэлементный: 3→peek печатает 3→map 6→forEach печатает 6; затем 5→печатает 5→10→печатает 10. Итог: 36510."},
+ {topic:"Stream",q:"Что выведет:\nString sep=\"|\"; List.of(3,2,6,5).stream().map(x->x+sep).forEach(System.out::print);",
+  code:"String separator = \"|\";\nList<Integer> list = List.of(3, 2, 6, 5);\nlist.stream()\n    .map(x -> x + separator)\n    .forEach(System.out::print);",
+  opts:["3|2|6|5|","3265","|3|2|6|5","3|2|6|5"],correct:[0],
+  explain:"x + \"|\" превращает Integer в строку с добавленным \"|\". Для каждого: \"3|\",\"2|\",\"6|\",\"5|\" → \"3|2|6|5|\"."},
+ {topic:"Операторы",q:"Чему равно z:\nint x=7,y=9; ++x; int z=++x; z = z * y++;?",
+  code:"int x = 7;\nint y = 9;\n++x;\nint z = ++x;\nz = z * y++;",
+  opts:["81","90","72","82"],correct:[0],
+  explain:"++x: x=8. z=++x: x=9, z=9. z=z*y++: используется старый y=9 → 9*9=81 (y станет 10)."},
+ {topic:"Массивы2D",q:"Что выведет:\nint[][] arr=new int[3][5];\nfor i..for j: arr[i][j]=i+j;\nprint(arr[2][4] * arr[1][3]);",
+  code:"int[][] arr = new int[3][5];\nfor (int i=0;i<3;i++)\n  for (int j=0;j<5;j++)\n    arr[i][j] = i + j;\nSystem.out.print(arr[2][4] * arr[1][3]);",
+  opts:["24","20","16","12"],correct:[0],
+  explain:"arr[2][4]=2+4=6, arr[1][3]=1+3=4. 6*4=24."},
+ {topic:"Массивы",q:"Что выведет:\nint[] first={1,2,3,4,5}; int[] second=first; int[] third={10,27,34,16,99};\nfirst[2]*=2; print(third[3]/second[2]); print(third[2]/first[2]);",
+  code:"int[] first = { 1, 2, 3, 4, 5 };\nint[] second = first;\nint[] third = { 10, 27, 34, 16, 99 };\nfirst[2] *= 2;\nSystem.out.print(third[3] / second[2]);\nSystem.out.print(third[2] / first[2]);",
+  opts:["25","52","26","23"],correct:[0],
+  explain:"second=first (одна ссылка). first[2]*=2 → 6, значит и second[2]=6. third[3]/second[2]=16/6=2; third[2]/first[2]=34/6=5 → \"25\"."},
+ {topic:"Поля",q:"first — private static, second — private (экземпляр). a1=new A(10); a2=new A(42); a1.incFirst(); a1.incSecond(); a2.incFirst(); a2.incSecond(); печать a1.first,a1.second,a2.first,a2.second.",
+  code:"// static int first; int second;\n// A(int s){ this.second = s; }\nA a1 = new A(10); A a2 = new A(42);\na1.incrementFirst(); a1.incrementSecond();\na2.incrementFirst(); a2.incrementSecond();\na1.printFirst(); a1.printSecond();\na2.printFirst(); a2.printSecond();",
+  opts:["211243","102042","221143","011042"],correct:[0],
+  explain:"first статическое (общее): 0→1 (a1)→2 (a2). second у каждого своё: a1.second 10→11, a2.second 42→43. Печать: a1.first=2, a1.second=11, a2.first=2, a2.second=43 → \"211243\"."},
+ {topic:"Конструкторы",q:"class A{ A(int x){} A(int x,int y){} } class B extends A{ B(int x){ PLACEHOLDER } }. Что НЕ вызовет ошибку?",multi:true,
+  opts:["super(1)","super(2, 3)","this(4, 5)","parent(6)"],correct:[0,1],
+  explain:"super(1) и super(2,3) соответствуют конструкторам A. this(4,5) требует конструктор B(int,int), которого нет. parent(...) — несуществующий синтаксис."},
+ {topic:"equals",q:"В чём отличие == от equals() для ссылочных типов?",
+  opts:["== сравнивает ссылки, equals() — содержимое (по реализации метода)","== сравнивает содержимое, equals() — ссылки","Они идентичны для любых типов","equals() работает только для чисел"],correct:[0],
+  explain:"== для объектов сравнивает ссылки (один ли это объект). equals() сравнивает структурно по своей реализации (для String — посимвольно). По умолчанию equals = сравнение ссылок."},
+ {topic:"final",q:"Зачем используется модификатор final у классов?",
+  opts:["Чтобы от класса нельзя было наследоваться","Чтобы класс нельзя было создать","Чтобы поля стали неизменяемыми автоматически","Чтобы класс стал абстрактным"],correct:[0],
+  explain:"final у класса запрещает наследование (extends). Экземпляры создавать можно. Для полей final — отдельная семантика (нельзя переприсвоить)."},
+ {topic:"Тестирование",q:"Выберите верные утверждения о тестировании:",multi:true,
+  opts:["Измерение покрытия показывает, какие участки кода не были протестированы","Тестирование «белого ящика» подразумевает знание исходного кода","Тестирование доказывает полное отсутствие ошибок","100% покрытие строк означает, что тестировать больше не нужно"],correct:[0,1],
+  explain:"Покрытие выявляет непротестированные участки; «белый ящик» = тесты со знанием кода. Но тестирование не доказывает отсутствие ошибок, а 100% покрытие строк не гарантирует отсутствие багов."},
+ {topic:"Тестирование",q:"В чём отличие верификации и валидации ПО?",
+  opts:["Верификация — соответствие спецификации; валидация — соответствие реальным потребностям","Это одно и то же","Верификация — для тестировщиков, валидация — для разработчиков","Валидация выполняется только компилятором"],correct:[0],
+  explain:"Верификация: «делаем ли продукт правильно» (по спецификации). Валидация: «тот ли продукт делаем» (нужен ли он пользователю)."},
+ {topic:"Классы",q:"Что может являться частью класса в Java?",multi:true,
+  opts:["Поля","Методы","Деструкторы","Делегаты","Перегруженные операторы"],correct:[0,1],
+  explain:"В Java класс состоит из полей и методов (и конструкторов). Деструкторов, делегатов и перегрузки операторов в Java нет."},
+ {topic:"Доступ",q:"Какие из перечисленного — примитивные типы Java?",multi:true,
+  opts:["int","double","short","integer","unsigned int","complex"],correct:[0,1,2],
+  explain:"Примитивы: int, double, short (и ещё byte, long, char, float, boolean). integer/unsigned int/complex в Java не существуют (Integer — это класс-обёртка)."},
+ {topic:"Stream",q:"int[] sum={0,0,0,0,0}; List.of(3,5,4,3,1).forEach(item-> if(item%2==0) sum[1]++ else sum[2]++); print(sum[1]*sum[2]);",
+  code:"int[] sum = { 0, 0, 0, 0, 0 };\nList<Integer> list = List.of(3, 5, 4, 3, 1);\nlist.stream().forEach(item -> {\n    if (item % 2 == 0) sum[1]++;\n    else sum[2]++;\n});\nSystem.out.println(sum[1] * sum[2]);",
+  opts:["4","12","2","0"],correct:[0],
+  explain:"Чётных в списке одно (4) → sum[1]=1. Нечётных четыре (3,5,3,1) → sum[2]=4. Произведение 1*4=4."},
+ {topic:"Массивы",q:"String[] s=new String[4]; s[1]=\"abacaba\"; s[2]=\"def\"; затем for(String x:s) sum+=x.length(); — что произойдёт?",
+  code:"String[] strings = new String[4];\nstrings[1] = \"abacaba\";\nstrings[2] = \"def\";\nint sum = 0;\nfor (String s : strings) {\n    sum += s.length();\n}",
+  opts:["Исключение при выполнении (NullPointerException)","Выведет 10","Ошибка компиляции","Выведет 0"],correct:[0],
+  explain:"strings[0] и strings[3] остались null. На первой же итерации null.length() бросает NullPointerException."},
+ {topic:"void",q:"Для чего используется тип void и можно ли объявить переменную типа void?",
+  opts:["Для методов, которые ничего не возвращают; переменную void объявить нельзя","Для пустых переменных; да, можно","Это синоним null; переменную можно","Для целых чисел; нельзя"],correct:[0],
+  explain:"void — обозначение того, что метод не возвращает значения. Переменную типа void завести нельзя."}
+];
+</script>
+<script>
+/* ==================== УТИЛИТЫ ==================== */
+const $=(s,p=document)=>p.querySelector(s);
+const $$=(s,p=document)=>[...p.querySelectorAll(s)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+
+/* ==================== ВКЛАДКИ ==================== */
+$$('.tab-btn').forEach(b=>b.onclick=()=>{
+  $$('.tab-btn').forEach(x=>x.classList.remove('active'));
+  $$('.panel').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  $('#tab-'+b.dataset.tab).classList.add('active');
+  if(b.dataset.tab==='history')renderHistory();
+  if(b.dataset.tab==='ach')renderAch();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ==================== ТЕОРИЯ ==================== */
+(function(){
+  const toc=$('#toc');
+  $$('#theoryBody .t-sec').forEach(sec=>{
+    const title=$('h3',sec).textContent;
+    const a=document.createElement('a');a.href='#'+sec.id;a.textContent=title;
+    a.onclick=e=>{markStat('theoryOpened',true);};
+    toc.appendChild(a);
+  });
+  $('#modeSwitch').addEventListener('click',e=>{
+    const btn=e.target.closest('button');if(!btn)return;
+    $$('#modeSwitch button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+    const cheat=btn.dataset.mode==='cheat';
+    document.body.classList.toggle('mode-cheat',cheat);
+    document.body.classList.toggle('mode-full',!cheat);
+    if(cheat){markStat('cheatUsed',true);}
+    markStat('theoryOpened',true);
+  });
+})();
+
+/* ==================== ТЕСТЫ ==================== */
+$('#bankInfo').textContent='В банке '+BANK.length+' вопросов по всем темам курса.';
+let selCount=10;
+$('#countPills').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#countPills button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  selCount=parseInt(b.dataset.n,10);$('#customN').value='';
+});
+$('#customN').addEventListener('input',()=>{
+  $$('#countPills button').forEach(x=>x.classList.remove('on'));
+  selCount=Math.max(1,parseInt($('#customN').value||'0',10));
+});
+$('#startBtn').onclick=startQuiz;
+
+let curQuiz=null;
+function startQuiz(){
+  let n=selCount===0?BANK.length:Math.min(selCount,BANK.length);
+  if(!n||n<1)n=10;
+  const picked=shuffle(BANK).slice(0,n).map(q=>{
+    const order=shuffle(q.opts.map((_,i)=>i));
+    return {ref:q,optOrder:order,
+      opts:order.map(i=>q.opts[i]),
+      correct:order.map((orig,idx)=>q.correct.includes(orig)?idx:-1).filter(i=>i>=0),
+      multi:!!q.multi};
+  });
+  curQuiz={items:picked,answers:picked.map(()=>[]),submitted:false,startedAt:Date.now()};
+  markStat('started',true);
+  renderQuiz();
+  $('#testSetup').scrollIntoView({behavior:'smooth'});
+}
+
+function renderQuiz(){
+  const a=$('#quizArea');a.innerHTML='';
+  curQuiz.items.forEach((it,qi)=>{
+    const card=document.createElement('div');card.className='glass q-card';
+    let html=`<div class="q-head"><span class="q-num">Вопрос ${qi+1} из ${curQuiz.items.length}</span><span class="q-topic">${it.ref.topic}</span></div>`;
+    html+=`<div class="q-text">${esc(it.ref.q)}</div>`;
+    if(it.ref.code)html+=`<pre>${esc(it.ref.code)}</pre>`;
+    if(it.multi)html+=`<div class="q-multi-hint">⚠️ Несколько верных вариантов</div>`;
+    html+='<div class="opts">';
+    it.opts.forEach((o,oi)=>{
+      const type=it.multi?'checkbox':'radio';
+      html+=`<label class="opt" data-qi="${qi}" data-oi="${oi}"><input type="${type}" name="q${qi}" value="${oi}"><span class="lbl">${esc(o)}</span></label>`;
+    });
+    html+='</div>';
+    card.innerHTML=html;a.appendChild(card);
+  });
+  const bar=document.createElement('div');bar.className='glass';bar.style.textAlign='center';
+  bar.innerHTML=`<button class="btn" id="submitBtn">✅ Завершить и проверить</button>
+    <button class="btn ghost" id="cancelBtn" style="margin-left:10px;">Отмена</button>`;
+  a.appendChild(bar);
+  a.addEventListener('change',e=>{
+    const inp=e.target;if(!inp.name)return;
+    const lbl=inp.closest('.opt');const qi=+lbl.dataset.qi;
+    if(curQuiz.items[qi].multi){
+      const oi=+inp.value;const arr=curQuiz.answers[qi];
+      if(inp.checked){if(!arr.includes(oi))arr.push(oi);}else{curQuiz.answers[qi]=arr.filter(x=>x!==oi);}
+    }else{curQuiz.answers[qi]=[+inp.value];}
+  });
+  $('#submitBtn').onclick=submitQuiz;
+  $('#cancelBtn').onclick=()=>{curQuiz=null;$('#quizArea').innerHTML='';};
+}
+
+function setEq(a,b){a=[...a].sort();b=[...b].sort();return a.length===b.length&&a.every((v,i)=>v===b[i]);}
+
+function submitQuiz(){
+  if(curQuiz.submitted)return;curQuiz.submitted=true;
+  let correctCount=0;
+  const reviewItems=[];
+  curQuiz.items.forEach((it,qi)=>{
+    const user=curQuiz.answers[qi];
+    const ok=setEq(user,it.correct);
+    if(ok)correctCount++;
+    reviewItems.push({q:it.ref.q,code:it.ref.code||'',topic:it.ref.topic,multi:it.multi,
+      opts:it.opts,correct:it.correct,user:user.slice(),ok,explain:it.ref.explain});
+  });
+  const total=curQuiz.items.length;
+  const pct=Math.round(correctCount/total*100);
+  // сохранить в историю
+  const hist=LS.get('frog_history',[]);
+  hist.unshift({date:Date.now(),total,correct:correctCount,pct,items:reviewItems});
+  LS.set('frog_history',hist.slice(0,50));
+  // статистика
+  const st=getStats();
+  st.testsCompleted++;st.totalAnswered+=total;st.totalCorrect+=correctCount;
+  st.bestPct=Math.max(st.bestPct,pct);
+  if(pct===100){st.perfectTests++;st.maxPerfectSize=Math.max(st.maxPerfectSize,total);}
+  st.lastPct=pct;
+  LS.set('frog_stats',st);
+  checkAchievements();
+  showResults(correctCount,total,pct,reviewItems);
+}
+
+function gifFor(pct){
+  if(pct===100)return'Happy%20Dance%20GIF%20by%20LINE%20FRIENDS.gif';
+  if(pct>=70)return'Happy%20Fun%20GIF%20by%20LINE%20FRIENDS.gif';
+  if(pct>=40)return'Fitness%20Gym%20GIF%20by%20LINE%20FRIENDS.gif';
+  return'Bored%20Spin%20GIF%20by%20LINE%20FRIENDS.gif';
+}
+function praise(pct){
+  if(pct===100)return'Идеально! Настоящая Царевна-лягушка! 👑';
+  if(pct>=70)return'Отличный прыжок! Болото тобой гордится 🐸';
+  if(pct>=40)return'Неплохо, но ещё поквакаем над ошибками 🌿';
+  return'Головастику есть куда расти — разбери ошибки ниже 🥚';
+}
+
+function showResults(correct,total,pct,items){
+  const a=$('#quizArea');a.innerHTML='';
+  const banner=document.createElement('div');banner.className='glass result-banner';
+  banner.innerHTML=`<img class="result-gif" src="${gifFor(pct)}" alt="">
+    <div class="score">${pct}%</div>
+    <p style="font-size:18px;margin:4px 0;">Правильно ${correct} из ${total}</p>
+    <p class="muted">${praise(pct)}</p>
+    <div class="progress-mini"><i style="width:${pct}%"></i></div>
+    <button class="btn" id="againBtn">🔁 Новый тест</button>
+    <button class="btn ghost" id="toHistBtn" style="margin-left:10px;">🕓 В историю</button>`;
+  a.appendChild(banner);
+  const rev=document.createElement('div');
+  rev.innerHTML='<div class="glass"><h3 style="margin:0;">🔎 Разбор ответов</h3><p class="muted" style="margin:6px 0 0;">Зелёное — верный вариант, красное — твой неверный выбор. Для ошибок есть объяснение.</p></div>';
+  a.appendChild(rev);
+  items.forEach((it,qi)=>a.appendChild(renderReviewCard(it,qi)));
+  $('#againBtn').onclick=()=>{curQuiz=null;$('#quizArea').innerHTML='';$('#testSetup').scrollIntoView({behavior:'smooth'});};
+  $('#toHistBtn').onclick=()=>$$('.tab-btn').find(b=>b.dataset.tab==='history').click();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderReviewCard(it,qi){
+  const card=document.createElement('div');card.className='glass q-card';
+  let html=`<div class="q-head"><span class="q-num">Вопрос ${qi+1} ${it.ok?'✅':'❌'}</span><span class="q-topic">${it.topic}</span></div>`;
+  html+=`<div class="q-text">${esc(it.q)}</div>`;
+  if(it.code)html+=`<pre>${esc(it.code)}</pre>`;
+  it.opts.forEach((o,oi)=>{
+    const isCorrect=it.correct.includes(oi);
+    const isUser=it.user.includes(oi);
+    let cls='opt disabled';
+    if(isCorrect)cls+=' correct';
+    else if(isUser)cls+=' wrong';
+    const mark=isCorrect?'✔️':(isUser?'✖':'');
+    html+=`<div class="${cls}"><span class="lbl">${mark} ${esc(o)}</span></div>`;
+  });
+  if(!it.ok){
+    html+=`<div class="explain">💡 <b>Почему:</b> ${esc(it.explain)}</div>`;
+  }else{
+    html+=`<div class="explain good">🐸 Верно! ${esc(it.explain)}</div>`;
+  }
+  card.innerHTML=html;return card;
+}
+
+/* ==================== ИСТОРИЯ ==================== */
+function badgeClass(p){return p>=80?'g':p>=50?'y':'r';}
+function fmtDate(t){const d=new Date(t);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
+function renderHistory(){
+  const list=$('#histList');$('#histReview').innerHTML='';
+  const hist=LS.get('frog_history',[]);
+  if(!hist.length){
+    list.innerHTML=`<div class="glass empty"><img src="Netflix%20Eating%20GIF%20by%20LINE%20FRIENDS.gif" alt=""><p>Пока пусто. Пройди первый тест на вкладке «Тесты» 🐸</p></div>`;
+    return;
+  }
+  list.innerHTML='<div class="glass"><h3 style="margin:0 0 4px;">Пройденные тесты</h3><p class="muted" style="margin:0;">Нажми на тест, чтобы разобрать ошибки.</p></div>';
+  const cont=document.createElement('div');
+  hist.forEach((h,i)=>{
+    const el=document.createElement('div');el.className='hist-item';
+    el.innerHTML=`<div><div><b>Тест на ${h.total} вопр.</b> <span class="badge ${badgeClass(h.pct)}">${h.pct}%</span></div>
+      <div class="muted">${fmtDate(h.date)} · правильно ${h.correct}/${h.total}</div></div>
+      <div class="hist-score">${h.pct>=80?'🏆':h.pct>=50?'🐸':'🌱'}</div>`;
+    el.onclick=()=>showHistReview(i);
+    cont.appendChild(el);
+  });
+  list.appendChild(cont);
+}
+function showHistReview(i){
+  const hist=LS.get('frog_history',[]);const h=hist[i];if(!h)return;
+  const box=$('#histReview');box.innerHTML='';
+  const head=document.createElement('div');head.className='glass';
+  head.innerHTML=`<div class="flex-between"><h3 style="margin:0;">Разбор · ${fmtDate(h.date)} · ${h.pct}%</h3>
+    <button class="btn ghost small" id="closeRev">Закрыть</button></div>
+    <p class="muted" style="margin:8px 0 0;">Неправильные ответы снабжены объяснением, почему так.</p>`;
+  box.appendChild(head);
+  h.items.forEach((it,qi)=>box.appendChild(renderReviewCard(it,qi)));
+  $('#closeRev').onclick=()=>{box.innerHTML='';};
+  box.scrollIntoView({behavior:'smooth'});
+  markStat('reviewed',true);
+}
+$('#clearHist').onclick=()=>{
+  if(confirm('Очистить всю историю тестов?')){LS.set('frog_history',[]);renderHistory();}
+};
+
+/* ==================== СТАТИСТИКА И ДОСТИЖЕНИЯ ==================== */
+function getStats(){
+  return Object.assign({testsCompleted:0,totalAnswered:0,totalCorrect:0,bestPct:0,perfectTests:0,
+    maxPerfectSize:0,lastPct:0,started:false,theoryOpened:false,cheatUsed:false,reviewed:false},LS.get('frog_stats',{}));
+}
+function markStat(key,val){const st=getStats();st[key]=val;LS.set('frog_stats',st);checkAchievements();}
+
+const ACHS=[
+  {id:'tadpole',ico:'🥚',name:'Головастик',desc:'Начать свой первый тест',check:s=>s.started},
+  {id:'firstjump',ico:'🐸',name:'Первый прыжок',desc:'Завершить первый тест',check:s=>s.testsCompleted>=1},
+  {id:'croak',ico:'🎵',name:'Квакающий новичок',desc:'Набрать 50% и выше в тесте',check:s=>s.bestPct>=50},
+  {id:'sage',ico:'🧙',name:'Болотный мудрец',desc:'Пройти тест на 100%',check:s=>s.perfectTests>=1},
+  {id:'princess',ico:'👑',name:'Царевна-лягушка',desc:'Завершить 10 тестов',check:s=>s.testsCompleted>=10},
+  {id:'flycatcher',ico:'🪰',name:'Ловец мух',desc:'Дать 50 верных ответов суммарно',check:s=>s.totalCorrect>=50},
+  {id:'king',ico:'🐊',name:'Король болота',desc:'100% в тесте на 20+ вопросов',check:s=>s.maxPerfectSize>=20},
+  {id:'lily',ico:'🌸',name:'Хранитель кувшинок',desc:'Открыть теорию и заглянуть в разделы',check:s=>s.theoryOpened},
+  {id:'cheatfrog',ico:'⚡',name:'Жаба-шпаргалка',desc:'Включить режим шпаргалки',check:s=>s.cheatUsed},
+  {id:'detective',ico:'🔍',name:'Лягушка-детектив',desc:'Разобрать ошибки в истории',check:s=>s.reviewed},
+  {id:'swimmer',ico:'🏊',name:'Заплыв по болоту',desc:'Ответить на 100 вопросов суммарно',check:s=>s.totalAnswered>=100},
+  {id:'metamorph',ico:'🦋',name:'Метаморфоз',desc:'Пройти 3 теста на 100%',check:s=>s.perfectTests>=3},
+];
+
+const LEVELS=[
+  {min:0,emoji:'🥚',name:'Икринка',hint:'Пройди первый тест, чтобы начать превращение!'},
+  {min:1,emoji:'🐛',name:'Головастик',hint:'Уже плаваешь в болоте знаний.'},
+  {min:3,emoji:'🐸',name:'Лягушонок',hint:'Учишься прыгать по кочкам Java.'},
+  {min:6,emoji:'🐸✨',name:'Зелёный мастер',hint:'Квакаешь уверенно!'},
+  {min:10,emoji:'👑🐸',name:'Царевна-лягушка',hint:'Болото признало твою мудрость.'},
+];
+
+function unlocked(){return LS.get('frog_ach',[]);}
+function checkAchievements(){
+  const s=getStats();const have=new Set(unlocked());let newly=[];
+  ACHS.forEach(a=>{if(a.check(s)&&!have.has(a.id)){have.add(a.id);newly.push(a);}});
+  if(newly.length){LS.set('frog_ach',[...have]);newly.forEach(a=>toast(a));renderAch();}
+}
+function toast(a){
+  const t=document.createElement('div');t.className='toast';
+  t.innerHTML=`<span class="e">${a.ico}</span><div><div>Достижение разблокировано!</div><div style="font-weight:800">${a.name}</div></div>`;
+  $('#toasts').appendChild(t);
+  setTimeout(()=>{t.style.transition='opacity .5s,transform .5s';t.style.opacity='0';t.style.transform='translateY(20px)';setTimeout(()=>t.remove(),500);},3800);
+}
+function renderAch(){
+  const have=new Set(unlocked());
+  const grid=$('#achGrid');grid.innerHTML='';
+  ACHS.forEach(a=>{
+    const on=have.has(a.id);
+    const el=document.createElement('div');el.className='ach'+(on?' unlocked':'');
+    el.innerHTML=`<span class="lock">${on?'✅':'🔒'}</span><div class="ico">${a.ico}</div><h4>${a.name}</h4><p>${a.desc}</p>`;
+    grid.appendChild(el);
+  });
+  $('#achCount').textContent=`Открыто ${have.size} из ${ACHS.length}`;
+  // уровень
+  const done=getStats().testsCompleted;
+  let lvl=LEVELS[0],next=null;
+  for(let i=0;i<LEVELS.length;i++){if(done>=LEVELS[i].min){lvl=LEVELS[i];next=LEVELS[i+1]||null;}}
+  $('#levelEmoji').textContent=lvl.emoji;
+  $('#levelName').textContent=lvl.name;
+  $('#levelHint').textContent=lvl.hint;
+  if(next){
+    const span=next.min-lvl.min;const prog=Math.min(100,Math.round((done-lvl.min)/span*100));
+    $('#xpFill').style.width=prog+'%';
+    $('#levelXp').textContent=`${done}/${next.min} тестов до «${next.name}»`;
+  }else{
+    $('#xpFill').style.width='100%';
+    $('#levelXp').textContent='Максимальный уровень! 🎉';
+  }
+}
+
+/* первичная инициализация */
+checkAchievements();
+renderAch();
+</script>
+</body>
+</html>
